@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar - FinanceFlow{% endblock %}
+
+{% block content %}
+<div class="hero-card">
+    <div class="hero-copy">
+        <h1 class="page-title">Bem-vindo ao FinanceFlow</h1>
+        <p>Controle receitas, despesas e fluxo de caixa com um painel claro, moderno e responsivo.</p>
+        <div class="button-group">
+            <a class="button-primary" href="{{ url_for('register') }}">Criar conta</a>
+        </div>
+    </div>
+    <div class="card">
+        <h2>Faça login</h2>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="alert">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Nome de usuário</label>
+                <input id="username" type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input id="password" type="password" name="password" required>
+            </div>
+            <button class="button-primary" type="submit">Entrar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

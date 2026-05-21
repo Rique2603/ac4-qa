@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatório - FinanceFlow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="page-title">Relatório completo</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">Resumo financeiro com informações claras para análise rápida.</p>
+    <div class="summary-grid">
+        <div class="summary-card">
+            <h2>Receita</h2>
+            <p>R$ {{ '%.2f'|format(total_rev) }}</p>
+        </div>
+        <div class="summary-card">
+            <h2>Despesa</h2>
+            <p>R$ {{ '%.2f'|format(total_exp) }}</p>
+        </div>
+        <div class="summary-card">
+            <h2>Saldo</h2>
+            <p>R$ {{ '%.2f'|format(balance) }}</p>
+        </div>
+    </div>
+    <div class="button-group">
+        <a class="button-secondary" href="{{ url_for('dashboard') }}">Voltar</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FinanceFlow{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="topbar">
+            <div class="brand">FinanceFlow</div>
+            <nav class="nav-links">
+                {% if session.user_id %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('add_transaction') }}">Nova Transação</a>
+                    <a href="{{ url_for('transactions') }}">Transações</a>
+                    <a href="{{ url_for('report') }}">Relatório</a>
+                    <a class="logout" href="{{ url_for('logout') }}">Sair</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Entrar</a>
+                    <a href="{{ url_for('register') }}">Registrar</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <p>Projeto de Gestão Financeira | QA</p>
+        </footer>
+    </div>
+</body>
+</html>

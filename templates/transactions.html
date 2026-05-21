@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Transações - FinanceFlow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="page-title">Transações recentes</h1>
+    <p style="color: var(--text-secondary); margin-bottom: 20px;">Veja os lançamentos já cadastrados e acompanhe o histórico financeiro.</p>
+    <div class="table-responsive">
+        <table class="table-style">
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Descrição</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in transactions %}
+                <tr>
+                    <td><span class="type-pill {{ 'revenue' if t[2] == 'revenue' else 'expense' }}">{{ 'Receita' if t[2] == 'revenue' else 'Despesa' }}</span></td>
+                    <td>R$ {{ '%.2f'|format(t[3]) }}</td>
+                    <td>{{ t[4] }}</td>
+                    <td>{{ t[5] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">Nenhuma transação encontrada.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="button-group">
+        <a class="button-secondary" href="{{ url_for('dashboard') }}">Voltar</a>
+    </div>
+</div>
+{% endblock %}
